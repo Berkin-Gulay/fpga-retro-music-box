@@ -1,18 +1,21 @@
-# 🎵 FPGA Retro Music Box
+# FPGA Retro Music Box
 
-A standalone, rechargeable digital melody generator implemented in **Verilog HDL** on the **Sipeed Tang Nano 9K** (Gowin GW1NR-9 FPGA).
+A battery-powered 8-bit music box built on a Sipeed Tang Nano 9K FPGA (Gowin GW1NR-9).
 
-## ⚙️ Hardware & Tools
-* **FPGA Board:** Sipeed Tang Nano 9K (Gowin GW1NR-9)
-* **HDL & IDE:** Verilog, Gowin EDA
-* **Peripherals:** Passive Piezo Buzzer, Slide Switch
-* **Power & Battery Management:** 3.7V LiPo Battery, TP4056 Li-Ion Charge & Protection Module, 5V DC-DC Boost Converter (Step-Up)
+I built this as a personal hardware project before learning Verilog from scratch. I used AI to generate the initial Verilog code while focusing on understanding how the architecture works and handling the full physical build—soldering the circuit, wiring the power stage, and deploying the bitstream in Gowin EDA.
 
-## 🧠 Architecture Overview
-* **Clock Division & Frequency Synthesis:** Uses custom counter-based frequency dividers to step down the 27 MHz onboard crystal oscillator into precise musical note frequencies via square-wave synthesis.
-* **Melody Sequencer:** Stores note sequences and durations in synchronous LUT/ROM structures, advancing automatically via a tempo control counter.
-* **Standalone Portable Power Stage:** Engineered with a 3.7V LiPo battery managed by a TP4056 charging/protection circuit, stepped up to a regulated 5V rail via a DC-DC boost converter, and controlled by a physical slide switch.
+## Hardware
+- **FPGA:** Sipeed Tang Nano 9K (Gowin GW1NR-9, 27 MHz clock)
+- **Output & Control:** Passive piezo buzzer, slide switch
+- **Power:** 3.7V Li-Po battery, TP4056 charging/protection module, 5V boost converter
+- **Tools:** Gowin EDA
 
-## 📂 Repository Structure
-* `src/` - Verilog RTL design files (`.v`) and physical pin constraints (`.cst`)
-* `retro_music_box.gprj` - Gowin EDA project configuration file
+## How It Works
+- **Tone generation:** Divides the 27 MHz onboard clock down to note frequencies with counters to drive the piezo buzzer using square waves.
+- **Playback:** Steps through stored notes and durations from a lookup table using a tempo counter.
+- **Power:** Runs standalone from a 3.7V Li-Po cell managed by a TP4056 module and stepped up to 5V, controlled by a physical slide switch.
+
+## Files
+- `src/` — Verilog files (`.v`) and pin constraints (`.cst`)
+- `retro_music_box.gprj` — Gowin EDA project file
+- 
