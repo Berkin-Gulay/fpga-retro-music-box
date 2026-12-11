@@ -18,4 +18,5 @@ I built this as a personal hardware project before learning Verilog from scratch
 ## Files
 - `src/` — Verilog files (`.v`) and pin constraints (`.cst`)
 - `retro_music_box.gprj` — Gowin EDA project file
-- 
+## Prototype / Bench Setup
+![FPGA Music Box Prototype](fpgaprototype.jpeg)
